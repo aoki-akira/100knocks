@@ -1,17 +1,20 @@
-import gzip
 import json
-import re
+import sys
 
-with gzip.open("chapter03/jawiki-country.json.gz", "rt", encoding="utf-8") as f:
-    articles = [json.loads(line) for line in f]
+sys.stdout.reconfigure(encoding="utf-8")
 
-for article in articles:
-    if article["title"] == "イギリス":
-        text = article["text"]
-        break
+with open("chapter03/jawiki-country.json", "r", encoding="utf-8") as f:
+    for line in f:
+        data = json.loads(line)
 
-categories = re.findall(r"\[\[Category:([^|\]]+)", text)
+        if data["title"] == "イギリス":
+            for text_line in data["text"].splitlines():
 
-with open("chapter03/out/knock22.txt", "w", encoding="utf-8") as f:
-    for category in categories:
-        print(category, file=f)
+                if text_line.startswith("[[Category:"):
+                    category = text_line.removeprefix("[[Category:")
+                    category = category.removesuffix("]]")
+                    category = category.split("|")[0]
+
+                    print(category)
+
+            break
