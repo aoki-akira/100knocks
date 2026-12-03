@@ -1,16 +1,10 @@
-import json
 import re
 import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-with open("chapter03/jawiki-country.json", "r", encoding="utf-8") as f:
-    for line in f:
-        data = json.loads(line)
-
-        if data["title"] == "イギリス":
-            text = data["text"]
-            break
+with open("chapter03/uk.txt", "r", encoding="utf-8") as f:
+    text = f.read()
 
 for text_line in text.splitlines():
     match = re.match(r"^(={2,})\s*(.*?)\s*\1$", text_line)
