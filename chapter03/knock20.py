@@ -12,4 +12,5 @@ with gzip.open("chapter03/jawiki-country.json.gz", "rt", encoding="utf-8") as f:
             with open("chapter03/uk.txt", "w", encoding="utf-8") as out:
                 out.write(data["text"])
 
+            print(data["text"])
             break
