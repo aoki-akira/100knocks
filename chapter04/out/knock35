@@ -1,0 +1,15 @@
+digraph {
+	node [fontname=Meiryo]
+	edge [fontname=Meiryo]
+	0 [label="メロス"]
+	1 [label="は"]
+	2 [label="激怒"]
+	3 [label="し"]
+	4 [label="た"]
+	5 [label="。"]
+	0 -> 2
+	1 -> 0
+	3 -> 2
+	4 -> 2
+	5 -> 2
+}
