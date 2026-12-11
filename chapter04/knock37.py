@@ -1,5 +1,5 @@
-
 import json
+import re
 import sys
 from collections import Counter
 
@@ -24,15 +24,20 @@ with open("cleaned_articles.jsonl", "r", encoding="utf-8") as f:
             if not part.strip():
                 continue
 
-            for i in range(0, len(part), 10000):
+            sentences = re.split(r"(?<=[。！？!?])", part)
 
-                chunk = part[i:i + 10000]
+            for sentence in sentences:
 
-                doc = nlp(chunk)
+                sentence = sentence.strip()
+
+                if not sentence:
+                    continue
+
+                doc = nlp(sentence)
 
                 for token in doc:
 
-                    if token.pos_ == "NOUN":
+                    if token.pos_ in ["NOUN", "PROPN"]:
                         noun_counts[token.text] += 1
 
 

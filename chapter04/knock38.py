@@ -1,6 +1,7 @@
 
 import json
 import math
+import re
 import sys
 from collections import Counter
 
@@ -29,10 +30,15 @@ with open("cleaned_articles.jsonl", "r", encoding="utf-8") as f:
             if not part.strip():
                 continue
 
-            for i in range(0, len(part), 10000):
+            sentences = re.split(r"(?<=[。！？!?])", part)
 
-                texts.append(part[i:i + 10000])
-                owners.append(article_index)
+            for sentence in sentences:
+
+                sentence = sentence.strip()
+
+                if sentence:
+                    texts.append(sentence)
+                    owners.append(article_index)
 
 
 for doc, article_index in zip(
@@ -42,7 +48,7 @@ for doc, article_index in zip(
 
     for token in doc:
 
-        if token.pos_ == "NOUN":
+        if token.pos_ in ["NOUN", "PROPN"]:
             article_counts[article_index][token.text] += 1
 
 
@@ -56,6 +62,8 @@ for counts in article_counts:
         document_frequency[word] += 1
 
 
+japan_index = None
+
 with open("cleaned_articles.jsonl", "r", encoding="utf-8") as f:
 
     for i, line in enumerate(f):
@@ -65,6 +73,10 @@ with open("cleaned_articles.jsonl", "r", encoding="utf-8") as f:
         if article["title"] == "日本":
             japan_index = i
             break
+
+
+if japan_index is None:
+    raise ValueError("日本の記事が見つかりません。")
 
 japan_counts = article_counts[japan_index]
 
@@ -81,6 +93,7 @@ for word, count in japan_counts.items():
     tfidf = tf * idf
 
     results.append((word, tf, idf, tfidf))
+
 
 results.sort(key=lambda x: x[3], reverse=True)
 

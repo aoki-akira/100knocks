@@ -1,5 +1,6 @@
 
 import json
+import re
 import sys
 from collections import Counter
 
@@ -26,8 +27,14 @@ with open("cleaned_articles.jsonl", "r", encoding="utf-8") as f:
             if not part.strip():
                 continue
 
-            for i in range(0, len(part), 10000):
-                texts.append(part[i:i + 10000])
+            sentences = re.split(r"(?<=[。！？!?])", part)
+
+            for sentence in sentences:
+
+                sentence = sentence.strip()
+
+                if sentence:
+                    texts.append(sentence)
 
 
 for doc in nlp.pipe(texts, batch_size=100):
@@ -38,6 +45,7 @@ for doc in nlp.pipe(texts, batch_size=100):
             continue
 
         word_counts[token.text] += 1
+
 
 sorted_words = word_counts.most_common()
 

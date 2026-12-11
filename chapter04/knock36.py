@@ -1,4 +1,3 @@
-
 import gzip
 import json
 import re
@@ -24,7 +23,7 @@ def remove_markup(text):
 
         text = new_text
 
-    text = re.sub( r"\[\[(?:ファイル|File|画像|Image|カテゴリ|Category):[^\]]*\]\]", "", text, flags=re.IGNORECASE)
+    text = re.sub(r"\[\[(?:ファイル|File|画像|Image|カテゴリ|Category):[^\]]*\]\]", "", text, flags=re.IGNORECASE)
 
     text = re.sub(r"\[\[[^|\]]+\|([^\]]+)\]\]", r"\1", text)
     text = re.sub(r"\[\[([^\]]+)\]\]", r"\1", text)
@@ -33,6 +32,7 @@ def remove_markup(text):
     text = re.sub(r"'{2,5}", "", text)
 
     return text
+
 
 with gzip.open("jawiki-country.json.gz", "rt", encoding="utf-8") as f:
 
@@ -67,11 +67,16 @@ with open("cleaned_articles.jsonl", "r", encoding="utf-8") as f:
             if not part.strip():
                 continue
 
-            for i in range(0, len(part), 10000):
+            sentences = re.split(r"(?<=[。！？!?])", part)
 
-                chunk = part[i:i + 10000]
+            for sentence in sentences:
 
-                doc = nlp(chunk)
+                sentence = sentence.strip()
+
+                if not sentence:
+                    continue
+
+                doc = nlp(sentence)
 
                 for token in doc:
 
