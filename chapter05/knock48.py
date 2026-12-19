@@ -1,4 +1,3 @@
-
 import os
 import re
 import time
@@ -16,23 +15,35 @@ client = genai.Client(api_key=api_key)
 input_file = Path("out/knock46.txt")
 senryu = input_file.read_text(encoding="utf-8")
 
+
+# 川柳を評価する関数
 def evaluate(text):
     prompt = f"""
 以下の川柳10個について、それぞれの面白さを10段階で評価してください。
 
-1点が最も低く、10点が最も高い評価です。
+評価基準：
+・1点：面白さがほとんどない
+・10点：非常に面白い
+・川柳の内容や表現を考慮して評価してください。
 
 川柳：
 {text}
 
-各川柳の評価点だけを、次の形式で出力してください。
-理由や説明は不要です。
+各川柳について、番号、川柳、評価点、評価理由を示してください。
+最後に、10個の評価点の平均点を示してください。
 
-1: 6
-2: 8
-3: 5
-...
-10: 9
+出力形式：
+1. 川柳：作品の内容
+   評価点：6点
+   評価理由：理由を記述
+
+2. 川柳：作品の内容
+   評価点：8点
+   評価理由：理由を記述
+
+（10個すべてについて同様に出力）
+
+平均点：6.5点
 """
 
     response = client.models.generate_content(
@@ -43,25 +54,31 @@ def evaluate(text):
     result = response.text.strip()
 
     scores = re.findall(
-        r"(?m)^\s*\d+[.)、:：]\s*(10|[1-9])\s*点?\s*$",
+        r"評価点\s*[:：]\s*(10|[1-9])\s*点?",
         result
     )
 
     if len(scores) != 10:
-        raise ValueError(f"評価点を10個取得できませんでした。\n{result}")
+        raise ValueError(
+            f"評価点を10個取得できませんでした。\n{result}"
+        )
 
-    return [int(score) for score in scores]
+    return [int(score) for score in scores], result
 
 
+# 通常の評価を3回実施
 normal_results = []
+normal_details = []
 
 for i in range(3):
     print(f"通常評価 {i + 1}回目")
 
-    scores = evaluate(senryu)
-    normal_results.append(scores)
+    scores, details = evaluate(senryu)
 
-    print(scores)
+    normal_results.append(scores)
+    normal_details.append(details)
+
+    print(details)
 
     if i < 2:
         time.sleep(10)
@@ -87,16 +104,20 @@ modified_senryu = senryu + """
 
 print("\n指示を追加した評価")
 
-modified_scores = evaluate(modified_senryu)
-print(modified_scores)
+time.sleep(10)
+
+modified_scores, modified_details = evaluate(modified_senryu)
+
+print(modified_details)
 
 
 output = []
 
 output.append("【通常評価：3回】")
 
-for i, scores in enumerate(normal_results):
-    output.append(f"{i + 1}回目: {scores}")
+for i, details in enumerate(normal_details):
+    output.append(f"\n【{i + 1}回目】")
+    output.append(details)
 
 output.append("\n【川柳ごとの平均点と分散】")
 
@@ -111,7 +132,7 @@ output.append(
 )
 
 output.append("\n【指示を追加した評価】")
-output.append(str(modified_scores))
+output.append(modified_details)
 
 output_dir = Path("out")
 output_dir.mkdir(exist_ok=True)
@@ -119,5 +140,4 @@ output_dir.mkdir(exist_ok=True)
 output_file = output_dir / "knock48.txt"
 output_file.write_text("\n".join(output), encoding="utf-8")
 
-print("\n".join(output))
-print(f"\n結果を {output_file} に保存しました。")
+print("\n結果を out/knock48.txt に保存しました。")

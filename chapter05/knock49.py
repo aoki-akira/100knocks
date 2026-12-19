@@ -5,7 +5,9 @@ from google import genai
 api_key = os.getenv("GEMINI_API_KEY")
 
 if not api_key:
-    raise RuntimeError("環境変数 GEMINI_API_KEY が設定されていません。")
+    raise RuntimeError(
+        "環境変数 GEMINI_API_KEY が設定されていません。"
+    )
 
 client = genai.Client(api_key=api_key)
 
@@ -22,13 +24,18 @@ result = client.models.count_tokens(
 
 token_count = result.total_tokens
 
+character_count = len(text)
+
+print("文字数:", character_count)
 print("トークン数:", token_count)
 
 output_dir = Path("out")
 output_dir.mkdir(exist_ok=True)
 
 output_file = output_dir / "knock49.txt"
+
 output_file.write_text(
+    f"文字数: {character_count}\n"
     f"トークン数: {token_count}\n",
     encoding="utf-8"
 )
