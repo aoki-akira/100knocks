@@ -1,0 +1,7 @@
+t-SNEによる国名ベクトルの可視化
+対象国数: 116
+元のベクトルの次元数: 300
+変換後の次元数: 2
+使用した手法: t-SNE
+perplexity: 30
+画像ファイル: /content/out/knock59_tsne.png

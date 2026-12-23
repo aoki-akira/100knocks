@@ -1,0 +1,13 @@
+抽出した国名の数: 116
+Word2Vecに存在しなかった国名の数: 0
+
+クラスタ 0:
+Bahamas, Bangladesh, Belize, Bhutan, Chile, China, Cuba, Dominica, Ecuador, Fiji, Guyana, Honduras, Indonesia, Jamaica, Japan, Laos, Nepal, Nicaragua, Peru, Philippines, Samoa, Suriname, Taiwan, Thailand, Tuvalu, Uruguay, Venezuela, Vietnam
+クラスタ 1:
+Algeria, Angola, Botswana, Burundi, Eritrea, Gabon, Gambia, Ghana, Guinea, Kenya, Liberia, Madagascar, Malawi, Mali, Mauritania, Morocco, Mozambique, Namibia, Niger, Nigeria, Rwanda, Senegal, Sudan, Tunisia, Uganda, Zambia, Zimbabwe
+クラスタ 2:
+Australia, Austria, Belgium, Canada, Cyprus, Denmark, England, Finland, France, Germany, Greece, Greenland, Ireland, Italy, Liechtenstein, Malta, Norway, Portugal, Spain, Sweden, Switzerland
+クラスタ 3:
+Albania, Armenia, Azerbaijan, Belarus, Bulgaria, Croatia, Estonia, Georgia, Hungary, Kazakhstan, Kyrgyzstan, Latvia, Lithuania, Macedonia, Moldova, Montenegro, Poland, Romania, Russia, Serbia, Slovakia, Slovenia, Tajikistan, Turkey, Turkmenistan, Ukraine, Uzbekistan
+クラスタ 4:
+Afghanistan, Bahrain, Egypt, Iran, Iraq, Jordan, Lebanon, Libya, Oman, Pakistan, Qatar, Somalia, Syria
