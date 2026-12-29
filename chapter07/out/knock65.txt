@@ -1,0 +1,3 @@
+文章: the worst movie I've ever seen
+予測ラベル: 0
+予測結果: ネガティブ

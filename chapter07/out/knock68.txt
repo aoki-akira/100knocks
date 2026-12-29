@@ -1,0 +1,43 @@
+重みの高い特徴量トップ20:
+refreshing: 3.412530
+remarkable: 3.403233
+powerful: 3.203042
+hilarious: 3.163461
+beautiful: 2.994521
+wonderful: 2.955311
+prose: 2.887042
+appealing: 2.849578
+terrific: 2.842568
+treat: 2.790200
+enjoyable: 2.767557
+charmer: 2.750075
+vividly: 2.707242
+likable: 2.672215
+charming: 2.654914
+solid: 2.649055
+fascinating: 2.611181
+half-bad: 2.589555
+impressive: 2.586701
+intriguing: 2.577874
+
+重みの低い特徴量トップ20:
+lacking: -4.325212
+lacks: -4.039406
+worst: -4.001648
+devoid: -3.639389
+mess: -3.583630
+failure: -3.545620
+stupid: -3.328199
+bore: -3.237196
+flat: -3.224029
+depressing: -3.170926
+loses: -3.152460
+waste: -3.133709
+hardly: -3.025411
+lack: -3.024919
+none: -3.021437
+squanders: -3.010381
+poor: -2.973312
+pointless: -2.942830
+unfortunately: -2.935067
+lousy: -2.912493
