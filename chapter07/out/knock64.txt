@@ -1,0 +1,4 @@
+文章: it 's a charming and often affecting journey . 
+正解ラベル: 1
+ネガティブである確率: 0.004231
+ポジティブである確率: 0.995769

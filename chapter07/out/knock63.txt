@@ -1,0 +1,4 @@
+文章: it 's a charming and often affecting journey . 
+予測ラベル: 1
+正解ラベル: 1
+一致しているか: True
